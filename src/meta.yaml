@@ -1,0 +1,65 @@
+name: monolith
+description: Clean, flat dark theme with crisp vector icons
+
+colors:
+  background: "#0d0d0f"
+
+  ui_accent: "#d4d4d8"
+  banner_accent: "#d4d4d8"
+  ui_primary: "#f3f3f5"
+  banner_title: "#f3f3f5"
+
+  ui_text: "#f3f3f5"
+  banner_text: "#f3f3f5"
+  ui_label: "#d4d4d8"
+  ui_thinking: "#9a9aa3"
+  banner_dim: "#9a9aa3"
+
+  ui_border: "#26262b"
+  banner_border: "#26262b"
+  ui_tool: "#a1a1aa"
+
+  ui_ok: "#7fbf9a"
+  ui_warn: "#d6b26b"
+  ui_error: "#e07a7a"
+
+  prompt: "#f3f3f5"
+  input_rule: "#3a3a41"
+  response_border: "#26262b"
+  shell_dollar: "#a1a1aa"
+  selection_bg: "#2a2a30"
+  session_label: "#d4d4d8"
+  session_border: "#26262b"
+
+  status_bar_bg: "#0a0a0c"
+  status_bar_text: "#d4d4d8"
+  status_bar_strong: "#f3f3f5"
+  status_bar_dim: "#9a9aa3"
+  status_bar_good: "#7fbf9a"
+  status_bar_warn: "#d6b26b"
+  status_bar_bad: "#e07a7a"
+  status_bar_critical: "#ef8f8f"
+  voice_status_bg: "#0a0a0c"
+
+  completion_menu_bg: "#161619"
+  completion_menu_current_bg: "#26262b"
+  completion_menu_meta_bg: "#161619"
+  completion_menu_meta_current_bg: "#26262b"
+
+  diff_added: "#14211a"
+  diff_removed: "#261617"
+  diff_added_word: "#7fbf9a"
+  diff_removed_word: "#e07a7a"
+
+  syntax_string: "#a8c7a0"
+  syntax_number: "#d6b26b"
+  syntax_keyword: "#c4c4cc"
+  syntax_comment: "#6f6f78"
+
+branding:
+  agent_name: Hermes Agent
+  prompt_symbol: "❯"
+
+tool_prefix: "┊"
+
+customCSS: |
