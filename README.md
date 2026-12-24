@@ -2,6 +2,16 @@
 
 Monolith is a pure-CSS dark skin for Hermes Desktop. It is a single YAML file in `~/.hermes/skins/`, so it survives Hermes updates without patching the app.
 
+## Preview
+
+### After (Monolith)
+
+![Hermes Desktop with Monolith skin](screenshots/after-monolith.png)
+
+### Before (Hermes Desktop default)
+
+![Hermes Desktop default redesign](screenshots/before-default.png)
+
 ## Install
 
 ```bash
