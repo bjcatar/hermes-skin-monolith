@@ -28,7 +28,12 @@ TEXT_SUFFIXES = {".yaml", ".yml", ".css", ".md", ".py", ".txt", ".json", ".toml"
 
 
 def minify(css: str) -> str:
-    """Strip comments and insignificant whitespace. Quoted strings and url(...) are copied verbatim."""
+    """Strip comments and insignificant whitespace. Quoted strings and url(...) are copied verbatim.
+
+    Afterwards, quotes are dropped from attribute selector values that are plain identifiers,
+    and the space before !important is removed. Then leading zeros are dropped from
+    fractions (0.5 -> .5, -0.5 -> -.5), 0px becomes 0, #rrggbb becomes #rgb when each pair
+    repeats, and spaces around selector combinators (>, +, ~) are removed."""
     out = []
     i, n = 0, len(css)
     pending_ws = False
@@ -90,7 +95,94 @@ def minify(css: str) -> str:
         pending_ws = False
         out.append(c)
         i += 1
-    return "".join(out).strip() + "\n"
+    css = strip_important_space(unquote_attr_selectors("".join(out).strip()))
+    return shorten_values(css) + "\n"
+
+
+_ATTR_QUOTED = re.compile(r"\[([\w-]+)([~|^$*]?=)(['\"])(.*?)\3\]")
+_PLAIN_IDENT = re.compile(r"-?[_a-zA-Z][_a-zA-Z0-9-]*")
+_URL_QUOTED = re.compile(r"""url\("(?:[^"\\]|\\.)*"\)|url\('(?:[^'\\]|\\.)*'\)""")
+
+
+def unquote_attr_selectors(css: str) -> str:
+    """Drop quotes around attribute selector values that are plain CSS identifiers
+    ([data-slot='sidebar'] -> [data-slot=sidebar]). Values with spaces or symbols, and
+    quoted url("...") values, are left untouched."""
+
+    def repl(m):
+        value = m.group(4)
+        if _PLAIN_IDENT.fullmatch(value):
+            return f"[{m.group(1)}{m.group(2)}{value}]"
+        return m.group(0)
+
+    parts = _URL_QUOTED.split(css)
+    urls = _URL_QUOTED.findall(css)
+    out = []
+    for i, part in enumerate(parts):
+        out.append(_ATTR_QUOTED.sub(repl, part))
+        if i < len(urls):
+            out.append(urls[i])
+    return "".join(out)
+
+
+_QUOTED_OR_URL = re.compile(
+    r"""url\("(?:[^"\\]|\\.)*"\)|url\('(?:[^'\\]|\\.)*'\)|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'"""
+)
+
+
+def strip_important_space(css: str) -> str:
+    """Drop the space before !important (color:red !important -> color:red!important).
+    Quoted strings and url(...) are left untouched."""
+    parts = _QUOTED_OR_URL.split(css)
+    kept = _QUOTED_OR_URL.findall(css)
+    out = []
+    for i, part in enumerate(parts):
+        out.append(part.replace(" !important", "!important"))
+        if i < len(kept):
+            out.append(kept[i])
+    return "".join(out)
+
+
+def _outside_strings(css: str, fn) -> str:
+    """Apply fn to the parts of css outside quoted strings and url(...)."""
+    parts = _QUOTED_OR_URL.split(css)
+    kept = _QUOTED_OR_URL.findall(css)
+    out = []
+    for i, part in enumerate(parts):
+        out.append(fn(part))
+        if i < len(kept):
+            out.append(kept[i])
+    return "".join(out)
+
+
+def _short_hex(m):
+    h = m.group(0)
+    body = h[1:]
+    if len(body) in (6, 8) and all(body[i].lower() == body[i + 1].lower() for i in range(0, len(body), 2)):
+        return "#" + "".join(body[i] for i in range(0, len(body), 2))
+    return h
+
+
+def _combinator_spaces(css: str) -> str:
+    """Remove spaces around >, + and ~ in selector preludes only (never in declaration values,
+    so calc(a + b) keeps its required spaces)."""
+    res, last = [], 0
+    for m in re.finditer(r"\{", css):
+        j = m.start()
+        k = max(css.rfind("}", 0, j), css.rfind(";", 0, j), css.rfind("{", 0, j)) + 1
+        pre = css[k:j]
+        res.append(css[last:k])
+        res.append(pre if pre.lstrip().startswith("@") else re.sub(r"\s*([>+~])\s*", r"\1", pre))
+        last = j
+    res.append(css[last:])
+    return "".join(res)
+
+
+def shorten_values(css: str) -> str:
+    css = _outside_strings(css, lambda s: re.sub(r"(?<![\w.#])0(\.\d+)", r"\1", s))
+    css = _outside_strings(css, lambda s: re.sub(r"(?<![\w.\-#])0px\b", "0", s))
+    css = _outside_strings(css, lambda s: re.sub(r"#[0-9a-fA-F]+\b", _short_hex, s))
+    return _outside_strings(css, _combinator_spaces)
 
 
 def assemble(css: str) -> str:

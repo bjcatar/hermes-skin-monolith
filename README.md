@@ -10,6 +10,19 @@ mkdir -p ~/.hermes/skins && curl -fsSL https://raw.githubusercontent.com/bjcatar
 
 Then select it in Hermes Desktop with `/skin monolith`, or set `display.skin: monolith` in your Hermes config.
 
+## Features
+
+- High-contrast, flat sidebar with brighter device, agent, and chat labels.
+- Device online-status dots in a distinct shape per device (circle, rounded square, diamond, hexagon); the status color is unchanged.
+- Agent icons drawn as an isometric cube with muted mineral accent colors per profile.
+- Lean status cues: pale-blue working spinner and label, amber "Needs input" pill, green unread dot with a bold white title.
+- Crisp vector icons in place of the retro pixel-art set.
+- Slate-blue user bubbles on the right; assistant replies in uniform 90%-width bubbles on the left.
+- Compact chips for sent file attachments.
+- Wider "File not found" dialog with a 12px monospace path that wraps cleanly, no sideways scroll.
+
+Verified build: `monolith.yaml` is 34,050 bytes; its CSS is 32,669 bytes, 99 bytes under the 32,768 limit.
+
 ## Layout
 
 | Path | Purpose |
