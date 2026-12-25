@@ -137,7 +137,6 @@ padding: 0 0.25rem !important;
 }
 .portal-sidebar {
 .portal-new-session > button { border-radius: 8px !important; }
-[data-slot='gateway-heading'] { border-radius: 8px !important; }
 [data-slot='agent-heading']::before { display: none !important; }
 }
 .portal-agent-outline { display: none !important; }
@@ -187,15 +186,14 @@ border-radius: 0 !important;
 margin-inline: 0 !important;
 padding-inline: 0 !important;
 }
+/* sticky while agents scroll: opaque, square and above the rows so nothing bleeds through */
 [data-slot='gateway-group'] > [data-slot='gateway-heading'] {
 margin-inline: 0 !important;
 padding-inline: 6px !important;
-border-radius: 8px !important;
+border-radius: 0 !important;
 box-shadow: none !important;
-}
-[data-slot='gateway-group'][data-open='true'] > [data-slot='gateway-heading'] {
-background: transparent !important;
-border-radius: 8px !important;
+background: var(--gb-panel) !important;
+z-index: 3 !important;
 }
 [data-slot='gateway-group'] > [data-slot='gateway-heading']:hover { background: #1a1a1f !important; }
 [data-slot='gateway-group'] > :not([data-slot='gateway-heading']) { padding-inline-start: 0; }
