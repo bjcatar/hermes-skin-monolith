@@ -61,7 +61,16 @@ def minify(css: str) -> str:
             pending_ws = True
             continue
         if css.startswith("url(", i) and not (i > 0 and (css[i - 1].isalnum() or css[i - 1] in "-_")):
-            j = css.find(")", i)
+            k = i + 4
+            while k < n and css[k].isspace():
+                k += 1
+            j = k
+            if k < n and css[k] in "\"'":
+                # quoted urls may contain ")" (e.g. SVG transforms), so skip to the closing quote first
+                j = k + 1
+                while j < n and css[j] != css[k]:
+                    j += 2 if css[j] == "\\" else 1
+            j = css.find(")", j)
             j = n if j == -1 else j + 1
             inner = css[i + 4 : j - 1].strip() if j > i + 4 else ""
             if inner[:1] in ("\"", "'"):
