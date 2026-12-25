@@ -1,0 +1,11 @@
+name: monolith
+version: "1.0.0"
+description: Clean, flat dark theme with crisp vector icons for Hermes Desktop
+author: bjcatar
+license: MIT
+kind: standalone
+requires_hermes: ">=0.23"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []
