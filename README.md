@@ -24,14 +24,17 @@ Then select it in Hermes Desktop with `/skin monolith`, or set `display.skin: mo
 
 - High-contrast, flat sidebar with brighter device, agent, and chat labels.
 - Device online-status dots in a distinct shape per device (circle, rounded square, diamond, hexagon); the status color is unchanged.
-- Preserves each agent's configured avatar (geometric shapes, orb artwork, color masks, and custom uploaded photos) with compact `20px` sizing in sidebar and session-picker rows.
+- Agent avatars drawn as chubby, colorful shapes with white tilted pill eyes: 13 silhouettes (circle, cloud, squircle, four-point star, clover, heart, scalloped badge, drop, bean, triangle, pentagon, splat, hexagon) picked by each agent's artwork index, with a small per-index tilt and a mirrored twist for inverted avatars. Each shape is filled with the agent's own color, so changing color or artwork in Settings updates it.
+- Custom uploaded agent photos are never overridden; they render as uploaded.
+- Group chats in the sidebar show two overlapping shapes with eyes, in a different color per row; group chat headers keep each member's own face, unclipped.
+- Compact `20px` avatars in sidebar and session-picker rows; Avatar Picker and Settings previews keep their native size.
 - Lean status cues: pale-blue working spinner and label, amber "Needs input" pill, green unread dot with a bold white title.
 - Crisp vector icons in place of the retro pixel-art set.
 - Slate-blue user bubbles on the right; assistant replies in uniform 90%-width bubbles on the left.
 - Compact chips for sent file attachments.
 - Wider "File not found" dialog with a 12px monospace path that wraps cleanly, no sideways scroll.
 
-Verified build: `monolith.yaml` is 31,237 bytes; its CSS is 29,856 bytes, 2,912 bytes under the 32,768 limit.
+Verified build: `monolith.yaml` is 32,953 bytes; its CSS is 31,572 bytes, 1,196 bytes under the 32,768 limit.
 
 ## Layout
 
