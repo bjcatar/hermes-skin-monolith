@@ -27,14 +27,16 @@ Then select it in Hermes Desktop with `/skin monolith`, or set `display.skin: mo
 - Agent avatars drawn as chubby, colorful shapes with white tilted pill eyes: 13 silhouettes (circle, cloud, squircle, four-point star, clover, heart, scalloped badge, drop, bean, triangle, pentagon, splat, hexagon) picked by each agent's artwork index, with a small per-index tilt and a mirrored twist for inverted avatars. Each shape is filled with the agent's own color, so changing color or artwork in Settings updates it.
 - Custom uploaded agent photos are never overridden; they render as uploaded.
 - Group chats in the sidebar show two overlapping shapes with eyes, in a different color per row; group chat headers keep each member's own face, unclipped.
-- Compact `20px` avatars in sidebar and session-picker rows; Avatar Picker and Settings previews keep their native size.
+- Bold `28px` avatars in sidebar and session-picker rows, and `25px` group chat icons; Avatar Picker and Settings previews keep their native size.
+- Pure-CSS avatar life on drawn shapes only (never uploaded photos): staggered blinks and occasional eye glances, timed per artwork index so bots never blink in unison; a playful hop, wiggle and eye roll on hover or for the selected agent; a small wiggle on hovered group chat icons. Idle bodies stay still, and all of it switches off under `prefers-reduced-motion: reduce`.
+- Quiet monochrome project folder rows under agents: a hairline connector, muted names that brighten on hover or when expanded, and the folder icon in a soft translucent `20px` badge.
 - Lean status cues: pale-blue working spinner and label, amber "Needs input" pill, green unread dot with a bold white title.
 - Crisp vector icons in place of the retro pixel-art set.
 - Slate-blue user bubbles on the right; assistant replies in uniform 90%-width bubbles on the left.
 - Compact chips for sent file attachments.
 - Wider "File not found" dialog with a 12px monospace path that wraps cleanly, no sideways scroll.
 
-Verified build: `monolith.yaml` is 32,953 bytes; its CSS is 31,572 bytes, 1,196 bytes under the 32,768 limit.
+Verified build: `monolith.yaml` is 34,097 bytes; its CSS is 32,716 characters (32,716 bytes), 52 under the 32,768 limit.
 
 ## Layout
 

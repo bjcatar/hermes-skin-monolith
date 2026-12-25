@@ -33,7 +33,7 @@ def minify(css: str) -> str:
     Afterwards, quotes are dropped from attribute selector values that are plain identifiers,
     and the space before !important is removed. Then leading zeros are dropped from
     fractions (0.5 -> .5, -0.5 -> -.5), 0px becomes 0, #rrggbb becomes #rgb when each pair
-    repeats, and spaces around selector combinators (>, +, ~) are removed."""
+    repeats, transparent becomes #0000, and spaces around selector combinators (>, +, ~) are removed."""
     out = []
     i, n = 0, len(css)
     pending_ws = False
@@ -191,6 +191,7 @@ def shorten_values(css: str) -> str:
     css = _outside_strings(css, lambda s: re.sub(r"(?<![\w.#])0(\.\d+)", r"\1", s))
     css = _outside_strings(css, lambda s: re.sub(r"(?<![\w.\-#])0px\b", "0", s))
     css = _outside_strings(css, lambda s: re.sub(r"#[0-9a-fA-F]+\b", _short_hex, s))
+    css = _outside_strings(css, lambda s: re.sub(r"(?<![\w-])transparent(?![\w-])", "#0000", s))
     return _outside_strings(css, _combinator_spaces)
 
 
