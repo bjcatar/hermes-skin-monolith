@@ -33,7 +33,7 @@ def minify(css: str) -> str:
     Afterwards, quotes are dropped from attribute selector values that are plain identifiers,
     and the space before !important is removed. Then leading zeros are dropped from
     fractions (0.5 -> .5, -0.5 -> -.5), 0px becomes 0, #rrggbb becomes #rgb when each pair
-    repeats, transparent becomes #0000, and spaces around selector combinators (>, +, ~) are removed."""
+    repeats, transparent becomes #0000, private --gb-* custom properties get short names, and spaces around selector combinators (>, +, ~) are removed."""
     out = []
     i, n = 0, len(css)
     pending_ws = False
@@ -192,7 +192,22 @@ def shorten_values(css: str) -> str:
     css = _outside_strings(css, lambda s: re.sub(r"(?<![\w.\-#])0px\b", "0", s))
     css = _outside_strings(css, lambda s: re.sub(r"#[0-9a-fA-F]+\b", _short_hex, s))
     css = _outside_strings(css, lambda s: re.sub(r"(?<![\w-])transparent(?![\w-])", "#0000", s))
-    return _outside_strings(css, _combinator_spaces)
+    css = _outside_strings(css, _combinator_spaces)
+    return _outside_strings(css, _short_private_vars(css))
+
+
+def _short_private_vars(css: str):
+    """Rename the skin-private --gb-* custom properties to --za, --zb, ... (most used first).
+    Nothing outside this stylesheet reads them, so the rename is safe."""
+    pat = re.compile(r"--gb-[\w-]+")
+    counts = {}
+    for name in pat.findall("".join(_QUOTED_OR_URL.split(css))):
+        counts[name] = counts.get(name, 0) + 1
+    names = sorted(counts, key=lambda n: (-counts[n], n))
+    if len(names) > 26:
+        sys.exit("too many --gb-* properties to shorten")
+    table = {n: "--z" + chr(97 + i) for i, n in enumerate(names)}
+    return lambda s: pat.sub(lambda m: table[m.group(0)], s)
 
 
 def assemble(css: str) -> str:
