@@ -24,17 +24,19 @@ Then select it in Hermes Desktop with `/skin monolith`, or set `display.skin: mo
 
 - High-contrast, flat sidebar with brighter device, agent, and chat labels.
 - Device online-status dots in a distinct shape per device (circle, rounded square, diamond, hexagon); the status color is unchanged.
-- Agent avatars drawn as chubby, colorful shapes with white tilted pill eyes: 13 silhouettes (circle, cloud, squircle, four-point star, clover, heart, scalloped badge, drop, bean, triangle, pentagon, splat, hexagon) picked by each agent's artwork index, with a small per-index tilt and a mirrored twist for inverted avatars. Each shape is filled with the agent's own color, so changing color or artwork in Settings updates it.
+- Agent avatars drawn as chubby, colorful shapes with white tilted pill eyes: 13 silhouettes (circle, cloud, squircle, four-point star, clover, heart, scalloped badge, drop, bean, triangle, pentagon, splat, hexagon) picked by each agent's artwork index (last digit, with odd/even leading digits remapping some indexes onto the last three shapes so all 13 spread across 0–255), with a small per-index tilt and a mirrored twist for inverted avatars. Each shape is filled with the agent's own color, so changing color or artwork in Settings updates it. Luminous yellow, cyan and green avatars get dark ink eyes; the others keep white eyes with a soft drop shadow, and blue gets a slight lift so it reads on the dark sidebar.
 - Custom uploaded agent photos are never overridden; they render as uploaded.
-- Group chats in the sidebar show two overlapping shapes with eyes, in a different color per row; group chat headers keep each member's own face, unclipped.
-- Compact `20px` avatars in sidebar and session-picker rows; Avatar Picker and Settings previews keep their native size.
+- Group chat rows drop the redundant left tile and let the real member faces under the title (`21px`) identify the room; group chat headers keep each member's own face, unclipped.
+- Bold `28px` avatars in sidebar and session-picker rows. The first agent of each device (for example a pinned agent) gets an elevated lead card: a `34px` avatar, a `600`-weight name, a rounded card faintly tinted with its own mask color, and a hairline divider below its group; Avatar Picker and Settings previews keep their native size.
+- Pure-CSS avatar life on drawn shapes only (never uploaded photos): staggered blinks and occasional eye glances, timed per artwork index so bots never blink in unison; a playful hop, wiggle and eye roll on hover or for the selected agent. Idle bodies stay still, and all of it switches off under `prefers-reduced-motion: reduce`.
+- Quiet monochrome project folder rows under agents: a hairline connector, muted names that brighten on hover or when expanded, and a soft duo-tone filled `16px` zinc folder (no box) that brightens with the name.
 - Lean status cues: pale-blue working spinner and label, amber "Needs input" pill, green unread dot with a bold white title.
 - Crisp vector icons in place of the retro pixel-art set.
 - Slate-blue user bubbles on the right; assistant replies in uniform 90%-width bubbles on the left.
 - Compact chips for sent file attachments.
 - Wider "File not found" dialog with a 12px monospace path that wraps cleanly, no sideways scroll.
 
-Verified build: `monolith.yaml` is 32,953 bytes; its CSS is 31,572 bytes, 1,196 bytes under the 32,768 limit.
+Verified build: `monolith.yaml` is 33,882 bytes; its CSS is 32,501 characters (32,501 bytes), 267 under the 32,768 limit.
 
 ## Layout
 
