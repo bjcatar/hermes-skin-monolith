@@ -17,7 +17,7 @@ Monolith is a pure-CSS dark theme for Hermes Desktop. Install it either as a sin
 ### Option 1: One-line skin install (CLI + Desktop, instant)
 
 ```bash
-mkdir -p ~/.hermes/skins && curl -fsSL https://raw.githubusercontent.com/bjcatar/hermes-skin-monolith/main/monolith.yaml -o ~/.hermes/skins/monolith.yaml
+mkdir -p ~/.hermes/skins && curl -fsSL https://github.com/bjcatar/hermes-skin-monolith/releases/latest/download/monolith.yaml -o ~/.hermes/skins/monolith.yaml
 ```
 
 Then select it in Hermes Desktop with `/skin monolith`, or set `display.skin: monolith` in your Hermes config.
